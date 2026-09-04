@@ -1,494 +1,357 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meghrajsinh Parmar | Portfolio</title>
-    <style>
-        /* Basic Reset */
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Roboto', sans-serif;
-        }
-        
-        body {
-            background-color: #1d2026;
-            color: #859900;
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-        }
-        /* Header */
-        
-        header {
-            text-align: center;
-            padding: 2em 1em;
-            background-color: #3498db;
-            color: #fff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            position: static;
-            top: 0;
-            z-index: 10;
-        }
-        
-        nav {
-            margin-top: 1em;
-        }
-        
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-        
-        a:hover {
-            color: #859900;
-        }
-        
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            margin: 0 1em;
-            font-size: 1.1em;
-            transition: color 0.3s;
-        }
-        
-        nav a:hover {
-            color: #859900;
-        }
-        
-        header h1 {
-            font-size: 2.5em;
-            font-weight: bold;
-        }
-        
-        header p {
-            font-size: 1.2em;
-            font-style: italic;
-        }
-        /* Sections */
-        
-        section {
-            max-width: 900px;
-            margin: 4em auto;
-            padding: 2em;
-            justify-content: center;
-            background-color: #282c34;
-            color: #859900;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        
-        section.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        h2 {
-            font-size: 2.5em;
-            margin-bottom: 0.5em;
-            color: #3498db;
-            text-align: center;
-            position: relative;
-        }
-        
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background-color: #3498db;
-            margin: 0.5em auto;
-        }
-        /* About */
-        
-        .about {
-            text-align: justify;
-            font-size: 1.1em;
-            line-height: 1.6;
-            color: #ddd;
-        }
-        /* Skills */
-        
-        .skills-category {
-            font-size: 1.3em;
-            color: #3498db;
-            display: block;
-            text-align: center;
-            width: 100%;
-            margin-top: 1.5em;
-            font-weight: bold;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 0.5em;
-        }
-        
-        .skills-list {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1em;
-        }
-        
-        .skills .skill {
-            background-color: #282c34;
-            padding: 1em;
-            border-radius: 10px;
-            text-align: center;
-            width: 150px;
-            transition: transform 0.3s ease;
-            color: #3498db;
-            position: relative;
-            cursor: pointer;
-        }
-        
-        .skills .description {
-            display: none;
-            margin-top: 5px;
-            padding: 10px;
-            background-color: #3498db;
-            color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            position: absolute;
-            width: 200px;
-            left: 50%;
-            top: 100%;
-            transform: translateX(-50%);
-            z-index: 2;
-        }
-        
-        .skills .skill:hover .description {
-            display: contents;
-        }
-        
-        .skills .skill:hover {
-            transform: scale(1.05);
-        }
-        /* Projects */
-        
-        .projects-category {
-            font-size: 1.3em;
-            color: #3498db;
-            text-align: center;
-            width: 100%;
-            margin-top: 1.5em;
-            font-weight: bold;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 0.5em;
-        }
-        
-        .projects-list {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .projects .project-item {
-            background-color: #282c34;
-            padding: 1em;
-            border-radius: 10px;
-            text-align: center;
-            width: 200px;
-            /* Adjust width of each item */
-            transition: transform 0.3s ease;
-            color: #3498db;
-            position: relative;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        
-        .projects .description {
-            display: none;
-            margin-top: 5px;
-            padding: 10px;
-            background-color: #3498db;
-            color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            position: absolute;
-            width: 200px;
-            left: 50%;
-            top: 100%;
-            transform: translateX(-50%);
-            z-index: 2;
-        }
-        
-        .projects .project-item:hover .description {
-            display: contents;
-        }
-        
-        .projects .project-item:hover {
-            transform: scale(1.05);
-        }
-        /* Certificates */
-        
-        .certificates {
-            text-align: center;
-        }
-        
-        .certificates img {
-            max-width: 80%;
-            border-radius: 10px;
-            margin-top: 1em;
-            display: none;
-            text-align: center;
-        }
-        
-        .certificates img.active {
-            display: block;
-            opacity: 1;
-        }
-        
-        .controls button {
-            background-color: #3498db;
-            border: none;
-            color: white;
-            padding: 0.5em 1em;
-            font-size: 1em;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: 0.3s;
-            margin: 5px;
-        }
-        
-        .controls button:hover {
-            background-color: #2878b2;
-        }
-        
-        .download-btn {
-            background-color: #3498db;
-            /* Change to your theme color */
-            color: white;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1em;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        /* Contact */
-        
-        .contact {
-            text-align: center;
-            font-size: 1.1em;
-            color: #3498db;
-            margin-top: 1.5em;
-        }
-        /* Footer */
-        
-        footer {
-            background-color: #3498db;
-            color: #fff;
-            text-align: center;
-            padding: 1.5em 0;
-            margin-top: 2em;
-        }
-        
-        .download-btn {
-            background-color: #3498db;
-            /* Change to your theme color */
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            justify-content: center;
-            border-radius: 5px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-        
-        .download-btn:hover {
-            background-color: #2980b9;
-            /* Darker shade of the theme color */
-        }
-        
-        over {
-            background-color: #2980b9;
-            /* Darker shade of the theme color */
-        }
-    </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghrajsinh Parmar — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F4EE;
+    --surface:#EAE6DA;
+    --ink:#1C2023;
+    --muted:#5C6570;
+    --accent:#2F6F4E;
+    --accent-2:#2A3A66;
+    --line:#D8D2C2;
+    --maxw:700px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  ::selection{background:var(--accent);color:#fff;}
 
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;}
+  a:hover, a:focus{border-bottom-color:var(--accent);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(246,244,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0.9em 1.25em;
+  }
+  .nav-inner .name{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:0.95em;}
+  nav.links{display:flex;flex-wrap:wrap;font-size:0.88em;}
+  nav.links a{color:var(--muted);border-bottom:none;margin-left:1.1em;}
+  nav.links a:first-child{margin-left:0;}
+  nav.links a:hover{color:var(--accent);}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 1.25em;}
+
+  section{padding:3em 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+
+  h1{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:2em;
+    font-weight:600;
+    line-height:1.25;
+    margin-bottom:0.4em;
+  }
+  h2{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:1.15em;
+    font-weight:600;
+    margin-bottom:1em;
+    color:var(--accent-2);
+  }
+  h3{font-size:1.05em;font-weight:600;margin-bottom:0.15em;}
+
+  .hero p.role{font-size:1.15em;color:var(--muted);max-width:44ch;}
+  .hero p.role a{color:var(--accent-2);}
+  .hero .meta{
+    margin-top:1.5em;
+    font-size:0.88em;
+    color:var(--muted);
+    display:flex;flex-wrap:wrap;
+  }
+  .hero .meta span{margin:0.2em 1.4em 0.2em 0;}
+
+  .about p{max-width:66ch;color:var(--ink);}
+  .about p + p{margin-top:1em;}
+
+  /* Experience timeline */
+  .job-head{margin-bottom:1.4em;}
+  .job-head .role-line{font-weight:600;}
+  .job-head .org-line{color:var(--muted);font-size:0.92em;margin-top:0.15em;}
+  .status-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72em;
+    color:#fff;background:var(--accent-2);
+    padding:0.15em 0.55em;border-radius:3px;
+    margin-left:0.5em;
+    vertical-align:middle;
+  }
+
+  .timeline{border-left:2px solid var(--line);padding-left:1.3em;margin-left:0.3em;}
+  .timeline-item{position:relative;padding-bottom:1.5em;}
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:'';position:absolute;left:-1.75em;top:0.3em;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--accent);
+  }
+  .timeline-item h3{font-size:1em;}
+  .timeline-item p{color:var(--muted);font-size:0.94em;margin-top:0.25em;max-width:58ch;}
+  .confidential-note{
+    display:inline-block;margin-top:0.35em;
+    font-size:0.78em;color:var(--accent-2);
+    font-style:italic;
+  }
+
+  /* Projects */
+  .project-row{
+    border-left:3px solid var(--accent);
+    padding:0.9em 0 0.9em 1em;
+    margin-bottom:1em;
+  }
+  .project-row h3{display:flex;align-items:baseline;flex-wrap:wrap;}
+  .project-row .stack{font-size:0.78em;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-left:0.6em;}
+  .project-row p{margin-top:0.35em;color:var(--ink);font-size:0.95em;max-width:60ch;}
+  .project-row .link{font-size:0.88em;margin-top:0.45em;display:inline-block;}
+
+  /* Skills */
+  .skill-group{margin-bottom:1.3em;}
+  .skill-group h3{
+    font-family:'IBM Plex Mono',monospace;font-size:0.85em;
+    color:var(--muted);font-weight:500;margin-bottom:0.6em;
+    text-transform:none;
+  }
+  .chips{display:flex;flex-wrap:wrap;}
+  .chip{
+    border:1px solid var(--line);
+    padding:0.3em 0.75em;
+    font-size:0.86em;
+    border-radius:3px;
+    background:var(--surface);
+    margin:0 0.5em 0.5em 0;
+  }
+
+  /* Certificates */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(110px, 1fr));
+    gap:0.7em;
+  }
+  .cert-grid a{border-bottom:none;display:block;}
+  .cert-grid img{
+    width:100%;height:100px;object-fit:cover;
+    border:1px solid var(--line);border-radius:3px;
+    display:block;
+    transition:border-color 0.2s ease;
+  }
+  .cert-grid a:hover img, .cert-grid a:focus img{border-color:var(--accent);}
+
+  /* Contact */
+  .contact-list{list-style:none;}
+  .contact-list li{margin-bottom:0.6em;font-size:0.98em;}
+  .contact-list .label{color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:0.82em;display:inline-block;width:6.5em;}
+
+  .btn{
+    display:inline-block;
+    background:var(--accent);color:#fff;
+    padding:0.6em 1.2em;
+    border-radius:3px;
+    font-size:0.92em;
+    border:none;cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  .btn:hover, .btn:focus{border-bottom:none;background:#255a3f;}
+
+  footer{
+    max-width:var(--maxw);margin:0 auto;
+    padding:2em 1.25em 3em;
+    color:var(--muted);font-size:0.85em;
+  }
+
+  @media (max-width:480px){
+    h1{font-size:1.6em;}
+    nav.links{gap:0.8em;font-size:0.82em;}
+    section{padding:2.2em 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
 <body>
 
-    <header>
-        <h1>Meghrajsinh Parmar</h1>
-        <p>Innovative Programmer & Problem-Solver</p>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certificates">Certificates</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<header class="top">
+  <div class="nav-inner">
+    <span class="name mono">M. Parmar</span>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-    <section id="about" class="about">
-        <h2>About Me</h2>
-        <p>Aspiring backend developer with expertise in Python, Node.js, and Django, committed to solving real-world challenges through innovative software solutions. Passionate about leveraging technical skills and creative thinking to deliver scalable, efficient, and impactful applications.</p></section>
+<main>
 
-    <section id="skills" class="skills">
-        <h2>Technical Skills</h2>
+  <section class="hero" id="top">
+    <h1>Meghrajsinh Parmar</h1>
+    <p class="role">Backend developer working in Django and Django REST Framework. Currently building pharma-domain production systems at <a href="#experience">ReevSense Technologies</a>.</p>
+    <div class="meta">
+      <span>Halol, Gujarat, India</span>
+      <span>Open to backend / full-stack roles</span>
+    </div>
+  </section>
 
-        <div class="skills-category">Programming Languages</div>
-        <div class="skills-list">
-            <div class="skill">
-                Python
-                <div class="description">A versatile language used for web development, data science, and scripting.</div>
-            </div>
-            <div class="skill">
-                Java
-                <div class="description">An object-oriented language commonly used in backend and Android development.</div>
-            </div>
-            <div class="skill">
-                C
-                <div class="description">A low-level programming language used for system programming.</div>
-            </div>
-        </div>
+  <section class="about" id="about">
+    <h2>About</h2>
+    <p>I build REST APIs — mostly in Django and Django REST Framework, backed by PostgreSQL. Over the past year I've worked on production systems for pharma-industry clients: document management, audit tooling, e-commerce for a chemist wholesaler, and label/traceability software.</p>
+    <p>Most of what I do is backend, but I'm comfortable enough in HTML, CSS, and JavaScript to build and ship a full page myself when a project needs it — this site is one example.</p>
+  </section>
 
-        <div class="skills-category">Web Technologies</div>
-        <div class="skills-list">
-            <div class="skill">
-                HTML
-                <div class="description">The standard markup language for creating web pages.</div>
-            </div>
-            <div class="skill">
-                CSS
-                <div class="description">A style sheet language for describing the look and formatting of documents.</div>
-            </div>
-            <div class="skill">
-                JavaScript
-                <div class="description">A versatile language for interactive web features.</div>
-            </div>
-        </div>
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job-head">
+      <div class="role-line">Python Backend Developer, ReevSense Technologies <span class="status-tag">current</span></div>
+      <div class="org-line">June 2025 – Present · Ahmedabad, Gujarat (Remote)</div>
+    </div>
 
-        <!-- Frameworks Category -->
-        <div class="skills-category">Frameworks</div>
-        <div class="skills-list">
-            <div class="skill">
-                Node.js
-                <div class="description">A runtime for executing JavaScript on the server, enabling scalable backend services.</div>
-            </div>
-            <div class="skill">
-                Django
-                <div class="description">A high-level Python web framework that encourages rapid, secure, and scalable development.</div>
-            </div>
-        </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Document Management System</h3>
+        <p>REST APIs with Django and DRF, JWT authentication, and role-based access control for managing and permissioning documents.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Audit System</h3>
+        <p>A dynamic form generator — a client uploads an Excel sheet of questions and answer options, the system builds the corresponding audit form, and produces structured reports from completed audits.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>clrstk</h3>
+        <p>B2B platform for a chemist wholesaler to sell non-moving stock to other chemists, including an e-commerce storefront and ordering flow.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>ADR System</h3>
+        <p>Adverse drug reaction reporting and tracking for pharma compliance.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Doccuris</h3>
+        <p>Document management platform supporting multiple document/edit types and batch stamping across document sets.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Label Manufacturing Software</h3>
+        <p>SSCC label generation with formatting rules, plus QR-based label authentication — a scanned QR resolves to a specific buyer and location and is checked for validity.</p>
+        <span class="confidential-note">Client-confidential — workflow and business logic not shared publicly.</span>
+      </div>
+    </div>
+  </section>
 
-        <!-- Tools Category -->
-        <div class="skills-category">Tools</div>
-        <div class="skills-list">
-            <div class="skill">
-                Git
-                <div class="description">A version control system for tracking changes in source code during software development.</div>
-            </div>
-            <div class="skill">
-                VS Code
-                <div class="description">A lightweight, open-source code editor with extensive plugin support and customization options.</div>
-            </div>
-        </div>
-    </section>
+  <section id="projects">
+    <h2>Projects</h2>
 
+    <div class="project-row">
+      <h3>Shram Samarth <span class="stack">Node.js · MongoDB</span></h3>
+      <p>Final-year project — a labor-employer platform with job matching, scheduling, QR-based registration, and worker ratings. Built as one of two backend developers on a 4-person team; owned core business logic while a teammate handled integration and authentication. Awarded A grade.</p>
+      <a class="link" href="https://drive.google.com/drive/folders/1ulfUG8if66LmikWZRcX2BKCgyKSau0_T?usp=drive_link">View project</a>
+    </div>
 
-    <section id="projects" class="projects">
-        <h2>Projects</h2>
-        <div class="projects-list">
-            <div class="project-item">
-                <span>Shram Samarth</span>
-                <div class="description">
-                    <strong>Description:</strong>Developed backend functionalities for a platform providing employment to unskilled labor. Implemented a QR code system and organized service categories.
-                    <a href="https://drive.google.com/drive/folders/1ulfUG8if66LmikWZRcX2BKCgyKSau0_T?usp=drive_link" style="color: #3498db;">Veiw Project</a>
-                </div>
-            </div>
-            <div class="project-item">
-                <span>BGMI Points Table (Python model)</span>
-                <div class="description">
-                    <strong>Description:</strong> Converted BGMI points table project into a Django-based application to improve database handling and performance.<a href="https://colab.research.google.com/drive/1Sci4NJGLJIruxk9U4UnYDF2V3KF9Z5z5?usp=sharing" style="color: #3498db;">View Project</a>
-                </div>
-            </div>
-            <div class="project-item">
-                <span>Portfolio Website for Architecture Business</span>
-                <div class="description">
-                    <strong>Description:</strong> Created a visually appealing portfolio website to showcase project photos and provide contact details for an architecture firm.
-                </div>
-            </div>
-            <div class="project-item">
-                <span>Personal Technical Portfolio</span>
-                <div class="description">
-                    <strong>Description:</strong> Developed a single-page portfolio using HTML, CSS, and JavaScript to showcase technical skills and projects.
-                </div>
-            </div>
-            <div class="project-item">
-                <span>Music Recommendation System</span>
-                <div class="description">
-                    <strong>Description:</strong> Developed a recommendation system that suggests music based on user preferences, leveraging algorithms and machine learning techniques.
-                </div>
-            </div>
-    </section>
+    <div class="project-row">
+      <h3>Bill-to-PDF Generator <span class="stack">HTML · CSS · JavaScript</span></h3>
+      <p>A small tool built for my father's business — turns entered bill details into a formatted, downloadable PDF invoice.</p>
+      <a class="link" href="https://github.com/Meghraj1207/bill">View on GitHub</a>
+    </div>
 
-    <section id="certificates" class="certificates">
-        <h2>Certificates</h2>
-        <div class="controls">
-            <button onclick="showCertificate(0)">1</button>
-            <button onclick="showCertificate(1)">2</button>
-            <button onclick="showCertificate(2)">3</button>
-            <button onclick="showCertificate(3)">4</button>
-            <button onclick="showCertificate(4)">5</button>
-        </div>
-        <center><img id="certificate" class="active" src="cert1.jpg" alt="Certificate"></center>
-    </section>
-    <section id="section" class="section">
-        <center>
-            <a href="Resume.pdf" download="Resume.pdf">
-                <button class="download-btn">Download Resume</button>
-            </a>
-        </center>
-    </section>
-    <section id="contact" class="contact">
-        <h2>Contact</h2>
-        <p>Connect with me on <a href="https://www.linkedin.com/in/meghrajsinh-parmar-12a51b2aa/" target="_blank" style="color: #3498db;">LinkedIn</a> | <a href="https://www.hackerrank.com/profile/meghrajsinh012" target="_blank" style="color: #3498db;">HackerRank</a></p>
-    </section>
+    <div class="project-row">
+      <h3>Sound Board <span class="stack">HTML · JavaScript · Firebase</span></h3>
+      <p>A browser-based meme soundboard — a grid of clips that play instantly on click, synced through Firebase.</p>
+      <a class="link" href="https://github.com/Meghraj1207/abc">View on GitHub</a>
+    </div>
 
-    <footer>
-        <p>&copy; 2024 Meghrajsinh Parmar</p>
-    </footer>
+    <div class="project-row">
+      <h3>BGMI Tournament Standings <span class="stack">Django · Python</span></h3>
+      <p>Tournament management backend tracking teams, players, matches, and standings, with a scoring algorithm combining placement and kill points for live leaderboard updates.</p>
+      <a class="link" href="https://colab.research.google.com/drive/1Sci4NJGLJIruxk9U4UnYDF2V3KF9Z5z5?usp=sharing">View project</a>
+    </div>
+  </section>
 
-    <script>
-        // Scroll Animation
-        const sections = document.querySelectorAll('section');
-        window.addEventListener('scroll', () => {
-            const scrollPos = window.scrollY + window.innerHeight * 0.8;
-            sections.forEach(section => {
-                if (section.offsetTop < scrollPos) {
-                    section.classList.add('active');
-                }
-            });
-        });
+  <section id="skills">
+    <h2>Skills</h2>
 
-        // Certificates Slider
-        const certificates = ["cert1.jpg", "cert2.jpg", "cert3.jpg", "cert4.jpg", "cert5.jpg"];
-        let currentCertificate = 0;
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span>
+        <span class="chip">JavaScript</span>
+      </div>
+    </div>
 
-        function showCertificate(index) {
-            const img = document.getElementById("certificate");
-            img.src = certificates[index];
-            currentCertificate = index;
-        }
-        setInterval(() => {
-            currentCertificate = (currentCertificate + 1) % certificates.length; // Loop back to the start if at the end
-            showCertificate(currentCertificate);
-        }, 3000);
-    </script>
+    <div class="skill-group">
+      <h3>Backend & data</h3>
+      <div class="chips">
+        <span class="chip">Django</span><span class="chip">Django REST Framework</span>
+        <span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
+        <span class="chip">MongoDB</span><span class="chip">SQLite</span>
+        <span class="chip">JWT auth</span><span class="chip">RBAC</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Frontend fundamentals</h3>
+      <div class="chips">
+        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Tools & deployment</h3>
+      <div class="chips">
+        <span class="chip">Git</span><span class="chip">Postman</span><span class="chip">VS Code</span>
+        <span class="chip">cPanel deployment</span><span class="chip">DNS configuration</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="cert-grid">
+      <a href="cert1.jpg" target="_blank" rel="noopener"><img src="cert1.jpg" alt="Certificate 1" loading="lazy"></a>
+      <a href="cert2.jpg" target="_blank" rel="noopener"><img src="cert2.jpg" alt="Certificate 2" loading="lazy"></a>
+      <a href="cert3.jpg" target="_blank" rel="noopener"><img src="cert3.jpg" alt="Certificate 3" loading="lazy"></a>
+      <a href="cert4.jpg" target="_blank" rel="noopener"><img src="cert4.jpg" alt="Certificate 4" loading="lazy"></a>
+      <a href="cert5.jpg" target="_blank" rel="noopener"><img src="cert5.jpg" alt="Certificate 5" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <ul class="contact-list">
+      <li><span class="label">Email</span> <a href="mailto:meghrajsinh012@gmail.com">meghrajsinh012@gmail.com</a></li>
+      <li><span class="label">LinkedIn</span> <a href="https://www.linkedin.com/in/meghrajsinh-parmar-12a51b2aa/" target="_blank" rel="noopener">meghrajsinh-parmar</a></li>
+      <li><span class="label">GitHub</span> <a href="https://github.com/Meghraj1207" target="_blank" rel="noopener">Meghraj1207</a></li>
+      <li><span class="label">HackerRank</span> <a href="https://www.hackerrank.com/profile/meghrajsinh012" target="_blank" rel="noopener">meghrajsinh012</a></li>
+    </ul>
+    <p style="margin-top:1.6em;">
+      <a class="btn" href="Resume.pdf" download="Meghrajsinh_Parmar_Resume.pdf">Download resume</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Meghrajsinh Parmar
+</footer>
 
 </body>
-
 </html>
