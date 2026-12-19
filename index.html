@@ -124,6 +124,7 @@
   .project-row .stack{font-size:0.78em;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-left:0.6em;}
   .project-row p{margin-top:0.35em;color:var(--ink);font-size:0.95em;max-width:60ch;}
   .project-row .link{font-size:0.88em;margin-top:0.45em;display:inline-block;}
+  .project-row .link + .link{margin-left:1.1em;}
 
   /* Skills */
   .skill-group{margin-bottom:1.3em;}
@@ -219,7 +220,7 @@
   <section class="about" id="about">
     <h2>About</h2>
     <p>I build REST APIs — mostly in Django and Django REST Framework, backed by PostgreSQL. Over the past year I've worked on production systems for pharma-industry clients: document management, audit tooling, e-commerce for a chemist wholesaler, and label/traceability software.</p>
-    <p>Most of what I do is backend, but I'm comfortable enough in HTML, CSS, and JavaScript to build and ship a full page myself when a project needs it — this site is one example.</p>
+    <p>Most of what I do is backend, but I'm comfortable enough in HTML, CSS, and JavaScript to build and ship a full page myself when a project needs it — this site is one example. I also use AI-assisted and agentic coding workflows to prototype, debug, and ship practical web tools faster while keeping authentication, data handling, and deployment clean.</p>
   </section>
 
   <section id="experience">
@@ -256,10 +257,29 @@
         <span class="confidential-note">Client-confidential — workflow and business logic not shared publicly.</span>
       </div>
     </div>
+
+    <div class="job-head" style="margin-top:2em;">
+      <div class="role-line">Independent Projects &amp; AI-Assisted Development</div>
+      <div class="org-line">Ongoing · Self-directed</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>AI-Assisted Full-Stack Prototyping &amp; Deployment</h3>
+        <p>Use agentic coding workflows and prompt engineering to design, build, test, and deploy lightweight business tools — combining responsive HTML/CSS/JS frontends, Google Apps Script serverless backends, server-side session authentication, and free GitHub Pages hosting.</p>
+      </div>
+    </div>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
+
+    <div class="project-row">
+      <h3>Repair Shop Management System <span class="stack">HTML · CSS · JavaScript · Google Apps Script</span></h3>
+      <p>Mobile-friendly intake, customer database, and receipt-printing web app hosted on GitHub Pages with Google Sheets as a live backend. Includes auto-numbered job tickets, returning customer lookup, A4 dual-copy and 80mm thermal print layouts, a standalone customer status tracker, and server-side single-user login with SHA-256 hashed credentials and session tokens.</p>
+      <a class="link" href="https://meghraj1207.github.io/shop-manage/" target="_blank" rel="noopener">Live site</a>
+      <a class="link" href="https://github.com/Meghraj1207/shop-manage" target="_blank" rel="noopener">View on GitHub</a>
+    </div>
 
     <div class="project-row">
       <h3>Shram Samarth <span class="stack">Node.js · MongoDB</span></h3>
@@ -303,7 +323,18 @@
         <span class="chip">Django</span><span class="chip">Django REST Framework</span>
         <span class="chip">PostgreSQL</span><span class="chip">MySQL</span>
         <span class="chip">MongoDB</span><span class="chip">SQLite</span>
+        <span class="chip">Google Apps Script</span>
         <span class="chip">JWT auth</span><span class="chip">RBAC</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>AI &amp; workflow</h3>
+      <div class="chips">
+        <span class="chip">AI-assisted development</span>
+        <span class="chip">Agentic coding workflows</span>
+        <span class="chip">Prompt engineering</span>
+        <span class="chip">Rapid prototyping</span>
       </div>
     </div>
 
@@ -311,13 +342,15 @@
       <h3>Frontend fundamentals</h3>
       <div class="chips">
         <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+        <span class="chip">Responsive / PWA basics</span>
       </div>
     </div>
 
     <div class="skill-group">
       <h3>Tools & deployment</h3>
       <div class="chips">
-        <span class="chip">Git</span><span class="chip">Postman</span><span class="chip">VS Code</span>
+        <span class="chip">Git</span><span class="chip">GitHub Pages</span>
+        <span class="chip">Postman</span><span class="chip">VS Code</span>
         <span class="chip">cPanel deployment</span><span class="chip">DNS configuration</span>
       </div>
     </div>
